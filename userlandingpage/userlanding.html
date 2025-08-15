@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cainta Road Clearing Request System</title>
+    <link rel="stylesheet" href="userlandingpage.css">
+    <link rel="icon" type="image/png" href="ASSETS/IMAGES/ROAD CLEARING REQ LOGO.png">
+
+</head>
+<body>
+
+    <!-- HEADER SECTION -->
+    <header class="header">
+        <nav class="navbar">
+            <!-- Left: Nav Links -->
+            <ul class="nav-links">
+                <li><a href="#">Home</a></li>
+                <li><a href="#">About</a></li>
+                <li><a href="#">Contact</a></li>
+            </ul>
+
+            <!-- Center: Logo -->
+            <div class="logo">ONE CAINTA ROAD CLEARING REQUEST</div>
+
+            <!-- Right: Login Button -->
+            <div class="login-container">
+                <a href="#" class="login-btn">Login</a>
+            </div>
+        </nav>
+    </header>
+
+
+<!-- HERO SECTION -->
+<section class="hero">
+
+    <!-- Background image (Municipal Hall) -->
+    <div class="hero-bg">
+        <img src="ASSETS\IMAGES\MUNICPAL.png">
+    </div>
+
+    <!-- Main title and tagline -->
+    <div class="hero-text">
+        <h1>Cainta Road Clearing</h1>
+        <p class="sub-title">Request System</p>
+        <span class="tagline">Together, let's keep Cainta moving</span>
+    </div>
+
+    <!-- Circle Logo Image -->
+    <div class="hero-logo">
+        <img src="ASSETS\IMAGES\ROAD CLEARING REQ LOGO.png" alt="One Cainta Logo">
+    </div>
+
+</section>
+    <!-- HOW IT WORKS SECTION -->
+    <section class="how-it-works">
+        <h2>How this works?</h2>
+        <p>In this platform, Cainta citizens can request road clearing assistance in just two easy steps.</p>
+    </section>
+
+    <!-- STEP ONE & STEP TWO CARDS HORIZONTAL -->
+    <div class="steps-row">
+        <!-- STEP ONE CARD STYLE -->
+        <section class="step-card">
+            <div class="step-card-image-container">
+                <img src="ASSETS/IMAGES/REGCHAR.png" alt="Step One - Registration" class="step-card-image">
+            </div>
+            <div class="step-card-content">
+                <h3 class="step-card-title">Step | One <span>- Registration</span></h3>
+                <p class="step-card-subtitle">Fill out the online form and make sure your information is accurate.</p>
+                <p class="step-card-desc">Each citizen should use one <b>Barangay ID</b> to ensure user request.</p>
+                <button class="register-btn" id="openPopup">Register Here!</button>
+            </div>
+        </section>
+
+    <!-- POPUP: Two-step sliding registration -->
+    <div class="popup-overlay" id="popupForm" aria-hidden="true">
+    <div class="popup-content" role="dialog" aria-modal="true" aria-labelledby="regTitle">
+        <button class="close-btn" id="closePopup" aria-label="Close">&times;</button>
+
+        <!-- Slider viewport -->
+        <div class="steps-viewport">
+        <div class="steps-slider" id="stepsSlider">
+            
+           <!-- STEP 1 -->
+            <section class="form-step" id="form-step-1">
+                <h2 id="regTitle">Create Account</h2>
+                <p>Fill up the form to register to our system.</p>
+                <form id="registrationFormStep1">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>First Name <span>*</span></label>
+                            <input type="text" placeholder="Enter First Name" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Last Name <span>*</span></label>
+                            <input type="text" placeholder="Enter Last Name" required>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Blk/Street Address <span>*</span></label>
+                        <input type="text" placeholder="Enter text..." required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Barangay <span>*</span></label>
+                        <select required>
+                            <option value="">Select Barangay</option>
+                            <option value="Barangay San Juan">Barangay San Juan</option>
+                            <option value="Barangay San Andres">Barangay San Andres</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Upload Barangay ID <span>*</span></label>
+                        <div class="upload-box" onclick="document.getElementById('barangayIdUpload').click()">
+                            <img src="ASSETS/ICONS/UPLOAD.png" alt="Upload Icon">
+                            <p>Click or Drag to Upload ID</p>
+                        </div>
+                        <input type="file" id="barangayIdUpload" required>
+                    </div>
+
+                    <button type="button" class="btn next-btn" id="toStep2">Next</button>
+                </form>
+            </section>
+
+            <!-- STEP 2 -->
+            <section class="form-step" id="form-step-2" aria-hidden="true">
+            <h2>Create Account</h2>
+            <p>Fill up the form to register to our system.</p>
+            <form id="registrationFormStep2" class="styled-form">
+                <div class="form-group">
+                <label>Username <span>*</span></label>
+                <input type="text" placeholder="Enter username" required>
+                </div>
+
+                <div class="form-group">
+                <label>Password <span>*</span></label>
+                <input type="password" placeholder="Enter password" required>
+                </div>
+
+                <div class="form-group">
+                <label>Confirm Password <span>*</span></label>
+                <input type="password" placeholder="Re-enter password" required>
+                </div>
+
+                <small class="password-guide">
+                Password must be at least <strong>8 characters</strong> and include 
+                <strong>uppercase</strong>, <strong>lowercase</strong>, 
+                <strong>numbers</strong>, and <strong>symbols</strong>.
+                </small>
+
+                <div class="actions">
+                <button type="button" class="btn back-btn" id="backToStep1">Back</button>
+                <button type="submit" class="btn submit-btn">Submit</button>
+                </div>
+            </form>
+            </section>
+        </div>
+        </div>
+    </div>
+    </div>
+
+    <script>
+    // Elements
+    const openPopup   = document.getElementById("openPopup");
+    const closePopup  = document.getElementById("closePopup");
+    const popupForm   = document.getElementById("popupForm");
+    const stepsSlider = document.getElementById("stepsSlider");
+    const toStep2     = document.getElementById("toStep2");
+    const backToStep1 = document.getElementById("backToStep1");
+
+    // Open popup
+    if (openPopup) {
+    openPopup.addEventListener("click", () => {
+        popupForm.style.display = "flex";
+        popupForm.setAttribute("aria-hidden", "false");
+        // always start on step 1 when opening
+        stepsSlider.classList.remove("show-step-2");
+    });
+    }
+
+    // Close popup helpers
+    function closeModal() {
+    popupForm.style.display = "none";
+    popupForm.setAttribute("aria-hidden", "true");
+    stepsSlider.classList.remove("show-step-2");
+    }
+
+    closePopup.addEventListener("click", closeModal);
+
+    // Close on overlay click
+    popupForm.addEventListener("click", (e) => {
+    if (e.target === popupForm) closeModal();
+    });
+
+    // Close on ESC
+    window.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && popupForm.style.display === "flex") closeModal();
+    });
+
+    // Slide: Step 1 -> Step 2
+    toStep2.addEventListener("click", () => {
+    stepsSlider.classList.add("show-step-2");
+    });
+
+    // Slide: Step 2 -> Step 1
+    backToStep1.addEventListener("click", () => {
+    stepsSlider.classList.remove("show-step-2");
+    });
+
+    // Optional: prevent Step 1 form from submitting on Enter key
+    document.getElementById("registrationFormStep1").addEventListener("submit", (e) => {
+    e.preventDefault();           // keep it on the same modal
+    stepsSlider.classList.add("show-step-2");
+    });
+    </script>
+
+        
+        <!-- STEP TWO CARD STYLE -->
+        <section class="step-card">
+            <div class="step-card-image-container">
+                <img src="ASSETS/IMAGES/SITTINGCHAR.png" alt="Step Two - Request Submission" class="step-card-image">
+            </div>
+            <div class="step-card-content">
+                <h3 class="step-card-title">Step | Two <span>- Request Submission</span></h3>
+                <p class="step-card-subtitle">After registration, fill out your request form and attach necessary details such as photos or description of the blockage.</p>
+            </div>
+        </section>
+    </div>
+
+    <!-- COMPLETION SECTION -->
+    <section class="done">
+        <h3>All Done! <span>- Request Completion</span></h3>
+        <p>Once your request is processed, you will receive updates until completion.</p>
+    </section>
+
+    <section class="about">
+    <h3>About our platform</h3>
+    <p>This platform enables citizens to submit road clearing requests to the Cainta Municipal Government and get updates regarding their progress.</p>
+    <div class="photo-collage">
+        <img src="ASSETS/IMAGES/BSIGN.jpg">
+        <img src="ASSETS/IMAGES/RCLEARING.jpg">
+        <img src="ASSETS/IMAGES/TRASH.jpg">
+        <img src="ASSETS/IMAGES/VANDALISM.jpg">
+    </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <p>&copy; 2025 Cainta Road Clearing Request System. All Rights Reserved.</p>
+        <p>Contact: info@onecainta.gov</p>
+    </footer>
+</body>
+</html>
